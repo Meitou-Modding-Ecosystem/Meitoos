@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace ExampleMod.Tests;
+namespace Meitoos.Tests;
 
 /// <summary>
 /// <c>tools/Import-Armour.ps1</c> (docs/armour.md) with a stand-in for Blender, a PowerShell script that records its arguments and writes the item's

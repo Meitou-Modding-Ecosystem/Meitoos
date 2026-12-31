@@ -1,11 +1,13 @@
-[h1]Example Mod[/h1]
+[h1]Meitoos[/h1]
 
-What the mod does, in a sentence or two. Replace this text before the first release (docs/steam-workshop.md, This mod's page).
+Tattoos for your people. Pick up to four on the character editor's Body tab and they are laid over the skin, so its tone and detail show through the ink.
 
 [h2]Features[/h2]
 [list]
-[*]One line for each thing a player gets.
+[*]Up to four tattoos on one person, on the Body tab of the character editor.
+[*]Ink darkens the skin as real ink does, whatever the skin tone.
+[*]Make your own in Blender with Blendshi's tattoo tool and drop them into the mod's tattoos folder.
 [/list]
 
 [h2]Install[/h2]
-Subscribe, then enable the mod in the MeitouClient launcher.
+Subscribe, then enable the mod in the MeitouClient launcher. Tattoos need a Meitou release with look decals.
