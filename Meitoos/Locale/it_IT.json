@@ -3,5 +3,7 @@
   "This version of Meitou can't draw tattoos. Meitoos needs a newer one.": "Questa versione di Meitou non può mostrare i tatuaggi. Meitoos ne richiede una più recente.",
   "No tattoos fit this body yet.": "Nessun tatuaggio si adatta ancora a questo corpo.",
   "None": "Nessuno",
-  "Tattoo {1}": "Tatuaggio {1}"
+  "Tattoo {1}": "Tatuaggio {1}",
+  "Your tattoo folder": "La tua cartella dei tatuaggi",
+  "Put the .png and .json files Blendshi exports here. Restart the game after changing it.": "Metti qui i file .png e .json esportati da Blendshi. Riavvia il gioco dopo averla cambiata."
 }

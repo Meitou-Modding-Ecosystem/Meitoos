@@ -6,7 +6,7 @@ Tattoos for your people. Pick up to four on the character editor's Body tab and 
 [list]
 [*]Up to four tattoos on one person, on the Body tab of the character editor.
 [*]Ink darkens the skin as real ink does, whatever the skin tone.
-[*]Make your own in Blender with Blendshi's tattoo tool and drop them into the mod's tattoos folder.
+[*]Make your own in Blender with Blendshi's tattoo tool and drop them into your tattoo folder: Meitoos tattoos in your Documents, or another you choose in the mod's settings.
 [/list]
 
 [h2]Install[/h2]

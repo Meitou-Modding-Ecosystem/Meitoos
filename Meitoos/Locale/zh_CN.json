@@ -3,5 +3,7 @@
   "This version of Meitou can't draw tattoos. Meitoos needs a newer one.": "此版本的 Meitou 无法显示纹身。Meitoos 需要更新的版本。",
   "No tattoos fit this body yet.": "目前还没有适合这个身体的纹身。",
   "None": "无",
-  "Tattoo {1}": "纹身 {1}"
+  "Tattoo {1}": "纹身 {1}",
+  "Your tattoo folder": "你的纹身文件夹",
+  "Put the .png and .json files Blendshi exports here. Restart the game after changing it.": "把 Blendshi 导出的 .png 和 .json 文件放在这里。更改后请重新启动游戏。"
 }

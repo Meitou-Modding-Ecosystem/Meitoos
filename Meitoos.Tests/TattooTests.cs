@@ -81,6 +81,65 @@ public sealed class TattooTests
         Assert.Empty(TattooAsset.Load(Path.Combine(folder, "none"), problems));
     }
 
+    [Fact]
+    public void Reads_the_mods_folders_then_the_players_own()
+    {
+        string mod = Directory.CreateTempSubdirectory("meitoos-mod").FullName;
+        string player = Directory.CreateTempSubdirectory("meitoos-player").FullName;
+        var problems = new List<string>();
+
+        var folders = Tattoos.Folders(mod, $" \"{player}\" ", problems);
+
+        Assert.Equal([Path.Combine(mod, "items", "tattoos"), Path.Combine(mod, "tattoos"), player], folders);
+        Assert.Empty(problems);
+        Assert.Equal(2, Tattoos.Folders(mod, "", problems).Count);
+        Assert.Equal(2, Tattoos.Folders(mod, Path.Combine(mod, "tattoos"), problems).Count);
+        Assert.Empty(problems);
+    }
+
+    [Fact]
+    public void A_tattoo_folder_that_is_not_a_full_path_is_named_and_left_out()
+    {
+        var problems = new List<string>();
+
+        var folders = Tattoos.Folders(Path.GetTempPath(), Path.Combine("Documents", "tattoos"), problems);
+
+        Assert.Equal(2, folders.Count);
+        Assert.Contains("not a full path", Assert.Single(problems));
+    }
+
+    [Fact]
+    public void A_tattoo_in_the_players_folder_is_drawn_from_there_by_its_full_path()
+    {
+        string mod = Directory.CreateTempSubdirectory("meitoos-mod").FullName;
+        string player = Directory.CreateTempSubdirectory("meitoos-player").FullName;
+        Directory.CreateDirectory(Path.Combine(mod, "items", "tattoos"));
+        foreach (string folder in new[] { Path.Combine(mod, "items", "tattoos"), player })
+        {
+            File.WriteAllText(Path.Combine(folder, "koi_sleeve.json"), Blendshi);
+            File.WriteAllBytes(Path.Combine(folder, "koi_sleeve.png"), [0]);
+        }
+        var problems = new List<string>();
+
+        var tattoos = new Tattoos(Tattoos.Folders(mod, player, problems)
+            .SelectMany(f => TattooAsset.Load(f, problems).Select(t => (t, Tattoos.TexturePath(f, t.Image)))));
+
+        Assert.Equal(1, tattoos.Count);
+        string texture = Assert.Single(tattoos.Picked(Look(("tattoo1", "koi_sleeve")), MeitoosEntry.Id, Greenlander, true, 4)).Texture;
+        Assert.Equal(Path.Combine(player, "koi_sleeve.png"), texture);
+        Assert.True(Path.IsPathFullyQualified(texture));
+    }
+
+    [Fact]
+    public void The_default_tattoo_folder_is_in_the_players_documents()
+    {
+        var settings = new MeitoosSettings();
+
+        Assert.Equal(MeitoosSettings.DefaultTattooFolder, settings.TattooFolder);
+        Assert.Equal("Meitoos tattoos", Path.GetFileName(settings.TattooFolder));
+        Assert.True(Path.IsPathFullyQualified(settings.TattooFolder) || Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) == "");
+    }
+
     #endregion
 
     #region Picks
@@ -101,7 +160,7 @@ public sealed class TattooTests
         new(id, id.Replace('_', ' '), id + ".png", TattooArea.Body, female, TattooBlend.Multiply, 1, races);
 
     static Tattoos Catalogue(params TattooAsset[] tattoos) =>
-        new(tattoos.Select(t => (t, Tattoos.TexturePath("Meitoos", Tattoos.ShippedFolder, t.Image))));
+        new(tattoos.Select(t => (t, Tattoos.TexturePath(Path.Combine("mods", "Meitoos", "items", "tattoos"), t.Image))));
 
     [Fact]
     public void Human_bodies_have_the_human_layout_and_others_do_not()
@@ -128,7 +187,7 @@ public sealed class TattooTests
     public void A_players_tattoo_takes_the_place_of_a_shipped_one_with_its_id()
     {
         var shipped = Tattoo("rose"); var own = shipped with { Caption = "My rose" };
-        var tattoos = new Tattoos([(shipped, "a"), (own, Tattoos.TexturePath("Meitoos", Tattoos.OwnFolder, "rose.png"))]);
+        var tattoos = new Tattoos([(shipped, "a"), (own, Tattoos.TexturePath(Path.Combine("mods", "Meitoos", "tattoos"), "rose.png"))]);
 
         Assert.Equal(1, tattoos.Count);
         Assert.Equal("My rose", tattoos.For(Greenlander, false).Single().Caption);
@@ -163,7 +222,7 @@ public sealed class TattooTests
         var picked = tattoos.Picked(look, MeitoosEntry.Id, Greenlander, false, 4);
 
         Assert.Equal(["anchor"], picked.Select(p => p.Tattoo.Id));
-        Assert.Equal(@".\mods\Meitoos\items\tattoos\anchor.png", picked[0].Texture);
+        Assert.Equal(Path.GetFullPath(Path.Combine("mods", "Meitoos", "items", "tattoos", "anchor.png")), picked[0].Texture);
         Assert.Equal(["anchor", "rose"], tattoos.Picked(look, MeitoosEntry.Id, Greenlander, false, 5).Select(p => p.Tattoo.Id));
         Assert.Empty(tattoos.Picked(look, MeitoosEntry.Id, Shek, false, 5));
     }

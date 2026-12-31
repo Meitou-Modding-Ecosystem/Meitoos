@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.2.0",
+    "lines": [
+      "Your own tattoos now go in your own folder, Meitoos tattoos in your Documents, so a mod update never touches them.",
+      "Choose another folder in the mod's settings (Your tattoo folder)."
+    ]
+  },
+  {
     "version": "0.1.0",
     "lines": [
       "Tattoos on the character editor's Body tab: up to four at once, from the tattoo files in Meitoos' tattoos folder.",

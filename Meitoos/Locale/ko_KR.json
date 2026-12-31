@@ -3,5 +3,7 @@
   "This version of Meitou can't draw tattoos. Meitoos needs a newer one.": "이 버전의 Meitou는 문신을 표시할 수 없습니다. Meitoos에는 더 새로운 버전이 필요합니다.",
   "No tattoos fit this body yet.": "이 몸에 맞는 문신이 아직 없습니다.",
   "None": "없음",
-  "Tattoo {1}": "문신 {1}"
+  "Tattoo {1}": "문신 {1}",
+  "Your tattoo folder": "내 문신 폴더",
+  "Put the .png and .json files Blendshi exports here. Restart the game after changing it.": "Blendshi가 내보낸 .png와 .json 파일을 여기에 넣으세요. 바꾼 뒤에는 게임을 다시 시작하세요."
 }
