@@ -32,11 +32,19 @@ a tattoo for both is two tattoos. A file the mod can't use is skipped and named 
 
 ## Adding yours
 
-1. In Blender, with Blendshi: lay the image on the game's man or woman (Build the rig's Body), slide it into place and click **Export for
-   Meitoos**.
-2. Copy the `.png` and the `.json` into the `tattoos` folder in Meitoos' mod folder (make it if there is none). A tattoo there with the same
-   file name as a shipped one takes its place.
+1. In Blender, with [Blendshi](https://github.com/Meitou-Modding-Ecosystem/Blendshi): lay the image on the game's man or woman (Build the
+   rig's Body), slide it into place and click **Export for Meitoos**.
+2. Copy the `.png` and the `.json` into your tattoo folder: `Meitoos tattoos` in your Documents folder (on Windows
+   `C:\Users\<you>\Documents\Meitoos tattoos`). The mod makes it the first time the game starts with Meitoos.
 3. Start the game: the tattoo is offered on the Body tab.
 
-Meitoos' own tattoos are in its `items/tattoos` folder, which each release replaces. The `tattoos` folder is yours, but a Workshop update may
-clear the mod's folder: keep a copy of your tattoos.
+To use another folder, set **Your tattoo folder** under Meitoos on the Settings screen's Mods page to its full path, then restart the game.
+The game reads the tattoo folders as it starts: a tattoo added while it runs shows after a restart.
+
+Tattoos are read from three folders, in order; a tattoo with the same file name as one before it takes its place:
+
+| Folder | What it is |
+| --- | --- |
+| `items/tattoos` in the mod's folder | Meitoos' own tattoos. Each release replaces it. |
+| `tattoos` in the mod's folder | The older place for your own; still read. A Workshop update may clear the mod's folder, so move them to your tattoo folder. |
+| Your tattoo folder | Yours. Updates never touch it. |
