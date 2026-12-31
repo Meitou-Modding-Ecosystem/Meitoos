@@ -1,0 +1,10 @@
+{
+  "id": "meitoos",
+  "version": "0.1.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.56.0",
+  "assemblies": [
+    "Meitoos.dll"
+  ],
+  "entry": "Meitoos.MeitoosEntry"
+}

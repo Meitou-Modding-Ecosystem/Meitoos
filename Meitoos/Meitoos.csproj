@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    The template's mod: rename the folder, this file, the assembly and the namespace to your mod's name (README "Use this template").
+    Meitoos: tattoos on the character editor's Body tab (docs/meitoos.md).
     Built against the game's assemblies, never copied: the game loads them.
   -->
 
   <PropertyGroup>
-    <AssemblyName>ExampleMod</AssemblyName>
-    <RootNamespace>ExampleMod</RootNamespace>
+    <AssemblyName>Meitoos</AssemblyName>
+    <RootNamespace>Meitoos</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

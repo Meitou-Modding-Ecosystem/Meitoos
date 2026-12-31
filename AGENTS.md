@@ -72,5 +72,10 @@ A `needs-release` label means the merged change only reaches players after promo
 
 ## This repo
 
-This is the template. A repo created from it keeps this file and replaces this section with its own notes: the mod's folder and slug,
-the frameworks it locks, its docs.
+- Meitoos (`Meitoos/`, mod id `meitoos`, slug `meitoos`; docs `docs/meitoos.md`): tattoos picked on the character editor's Body tab. Pure
+  code, no records. No frameworks: `engine` follows the newest upstream tag (`engine-update.yml`).
+- Tattoos are drawn by the engine's look decals (`LookExtras.Decals`, `LookDecal`: MeitouClientSandbox PR 358, upstream VlcekM #4747, not yet
+  released), found by reflection in `Meitoos/EngineDecals.cs`, so the mod builds and loads from its 0.56.0 floor; without them the Body tab
+  says Meitou can't draw tattoos yet.
+- Tattoo files are Blendshi's Export for Meitoos (`blendshi/tattoo.py`): `<name>.png` + `<name>.json`. A change to the format changes both.
+  Tattoo art is our own: never ship another mod's textures (the Workshop's Body Variants has no licence).
