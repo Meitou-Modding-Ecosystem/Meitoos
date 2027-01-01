@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.1",
+    "lines": [
+      "The four tattoo picks now show on the character editor's Body tab. Before this the game left them out, so no tattoo could be chosen."
+    ]
+  },
+  {
     "version": "0.2.0",
     "lines": [
       "Your own tattoos now go in your own folder, Meitoos tattoos in your Documents, so a mod update never touches them.",
