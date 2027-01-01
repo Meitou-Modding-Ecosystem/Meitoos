@@ -205,6 +205,24 @@ public sealed class TattooTests
     }
 
     [Fact]
+    public void Every_pick_has_an_id_and_a_caption_as_the_engine_requires()
+    {
+        var rows = Catalogue(Tattoo("rose"), Tattoo("anchor")).Rows(Greenlander, false, drawn: true, slots: 4).Skip(1).ToList();
+
+        // The engine drops a pick row with an empty id or caption (ModLooks "a choice without an id or caption"), and every tattoo row with it.
+        Assert.All(rows, r => Assert.All(r.Picks!, c => Assert.False(string.IsNullOrEmpty(c.Id) || string.IsNullOrEmpty(c.Caption))));
+        Assert.All(rows, r => Assert.Equal(r.Picks!.Count, r.Picks.Select(c => c.Id).Distinct().Count()));
+    }
+
+    [Fact]
+    public void A_tattoo_named_as_none_is_not_offered()
+    {
+        var tattoos = Catalogue(Tattoo("rose"), Tattoo(Tattoos.None));
+
+        Assert.Equal(["rose"], tattoos.For(Greenlander, false).Select(t => t.Id));
+    }
+
+    [Fact]
     public void Without_decals_or_tattoos_the_rows_say_so_and_pick_nothing()
     {
         var tattoos = Catalogue(Tattoo("rose"));

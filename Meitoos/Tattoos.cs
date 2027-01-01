@@ -24,9 +24,10 @@ public sealed class Tattoos
     public const string OwnFolder = "tattoos";
 
     /// <summary>
-    /// The pick that lays nothing.
+    /// The pick that lays nothing. Not empty: the engine drops a pick row whose choice has an empty id, and with it every tattoo row. A tattoo
+    /// file of this name is not offered.
     /// </summary>
-    public const string None = "";
+    public const string None = "none";
 
     /// <summary>
     /// The tattoos by id, each with the path the game reads its image by.
@@ -99,13 +100,14 @@ public sealed class Tattoos
 
     /// <summary>
     /// The tattoos offered for a race and sex, by caption: those drawn on that sex's layout, and on a body with the game's human layout unless the
-    /// tattoo names its races (by string id or name), then on those alone.
+    /// tattoo names its races (by string id or name), then on those alone. A tattoo whose id is <see cref="None"/>'s is never offered.
     /// </summary>
     public IReadOnlyList<TattooAsset> For(GameRecord race, bool female)
     {
         bool human = HumanLayout(race, female);
         return [.. _byId.Values
             .Select(t => t.Tattoo)
+            .Where(t => !string.Equals(t.Id, None, StringComparison.OrdinalIgnoreCase))
             .Where(t => t.Female == female && (t.Races.Count == 0 ? human : t.Races.Any(r => Names(race, r))))
             .OrderBy(t => t.Caption, StringComparer.CurrentCultureIgnoreCase)];
     }
